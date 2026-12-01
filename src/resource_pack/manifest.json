@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "MyAddon RP",
+    "description": "MyAddon resources",
+    "uuid": "e7c2967d-a65b-4e2a-8374-e41e3eccc2ab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7ad03ed7-e684-436b-ba9d-a43e0571c8e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

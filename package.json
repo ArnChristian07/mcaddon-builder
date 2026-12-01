@@ -1,0 +1,25 @@
+{
+  "name": "mcaddon-builder",
+  "version": "1.0.1",
+  "description": "Compile, package and live-deploy Minecraft Bedrock add-ons to an Android device over adb.",
+  "type": "module",
+  "bin": {
+    "mcab": "bin/mcab.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "build": "node bin/mcab.js build",
+    "deploy": "node bin/mcab.js deploy",
+    "dev": "node bin/mcab.js dev",
+    "logs": "node bin/mcab.js logs",
+    "doctor": "node bin/mcab.js doctor",
+    "clean": "node bin/mcab.js clean"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
