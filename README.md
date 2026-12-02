@@ -184,5 +184,3 @@ All fields are optional except `name`; these are the defaults:
 ## License
 
 MIT
-#   m c a d d o n - b u i l d e r  
- 
