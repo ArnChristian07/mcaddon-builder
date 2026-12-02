@@ -6,7 +6,7 @@
   },
   "device": {
     "serial": null,
-    "installMode": "import"
+    "installMode": "auto"
   },
   "deploy": {
     "bumpVersion": true,

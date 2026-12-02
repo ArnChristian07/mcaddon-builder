@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { loadConfig, nextBuildNumber } from '../lib/config.js';
 import { build } from '../lib/compiler.js';
-import { deploy } from '../lib/deploy.js';
+import { deploy, resolveMode } from '../lib/deploy.js';
 import { streamLogs, pullContentLogs } from '../lib/logs.js';
 import { dev } from '../lib/watch.js';
 import { init } from '../lib/init.js';
@@ -26,8 +26,9 @@ ${colors.bold('Usage:')} mcab <command> [options]
   clean             Delete build/ and dist/
 
 ${colors.bold('Options:')}
-  --mode import|dev   import = open .mcaddon in-game (default)
-                      dev    = copy into development_*_packs (needs External storage)
+  --mode <mode>       auto   = dev if adb can reach com.mojang, else import (default)
+                      dev    = replace packs in development_*_packs
+                      import = open .mcaddon in-game (adds a new version each time)
   --serial <id>       adb device serial or ip:port
   --no-logs           don't stream logs after deploying
   --no-restart        don't force-stop Minecraft before launching
@@ -66,7 +67,7 @@ async function main() {
 
   const cfg = loadConfig(flags);
   if (flags.restart === false) cfg.deploy.restartGame = false;
-  if (flags.mode && !['import', 'dev'].includes(flags.mode)) throw new Error(`--mode must be "import" or "dev"`);
+  if (flags.mode && !['auto', 'import', 'dev'].includes(flags.mode)) throw new Error(`--mode must be "auto", "import" or "dev"`);
 
   switch (cmd) {
     case 'build': {
@@ -76,9 +77,9 @@ async function main() {
     }
 
     case 'deploy': {
-      const mode = flags.mode ?? cfg.device.installMode;
       const adb = new Adb(cfg);
       adb.ensureDevice(); // fail fast before building
+      const mode = resolveMode(cfg, adb, flags.mode);
       const bump = mode === 'import' && cfg.deploy.bumpVersion ? nextBuildNumber(cfg) : 0;
       const r = await build(cfg, { bump });
       printBuildResult(cfg, r);

@@ -72,7 +72,7 @@ Run these inside your add-on folder (any subfolder works; `mcab` looks upward fo
 
 | option | applies to | meaning |
 |---|---|---|
-| `--mode import\|dev` | deploy, dev | how packs are installed (see [Install modes](#install-modes)) |
+| `--mode auto\|dev\|import` | deploy, dev | how packs are installed (see [Install modes](#install-modes)) |
 | `--serial <id>` | all device commands | pick a device when several are connected (serial or `ip:port`) |
 | `--no-logs` | deploy, dev | don't stream logs afterwards |
 | `--no-restart` | deploy, dev | don't force-stop Minecraft before launching |
@@ -128,11 +128,11 @@ npm i -D esbuild @minecraft/server
 
 ## Install modes
 
-Set with `device.installMode` in the config, or `--mode` on the command line.
+Set with `device.installMode` in the config, or `--mode` on the command line. The default, `auto`, uses `dev` when adb can reach `com.mojang` and `import` otherwise. In `dev` mode (unless restarting is turned off), `mcab` also removes imported copies with the same pack UUID and points worlds that use them at the deployed version (previous world files are saved in `.mcab/worlds/`).
 
 | mode | how | when to use |
 |---|---|---|
-| `import` (default) | Pushes the `.mcaddon` and opens it in Minecraft ("Import started…"). The patch version is bumped on every deploy so Minecraft accepts the re-import. | Works out of the box with Minecraft's default (internal) storage |
+| `import` | Pushes the `.mcaddon` and opens it in Minecraft ("Import started…"). The patch version is bumped on every deploy so Minecraft accepts the re-import. | Works out of the box with Minecraft's default (internal) storage |
 | `dev` | Copies the packs straight into `games/com.mojang/development_*_packs`. No version bumps; reload the world to see changes. | Needs Minecraft **Settings → Storage → External** |
 
 ## Logs
@@ -159,7 +159,7 @@ All fields are optional except `name`; these are the defaults:
   "device": {
     "serial": null,                   // adb serial or ip:port (null = the only connected device)
     "package": "com.mojang.minecraftpe",
-    "installMode": "import",          // "import" | "dev"
+    "installMode": "auto",            // "auto" | "dev" | "import"
     "importDir": "auto",
     "comMojangPath": "auto"
   },
