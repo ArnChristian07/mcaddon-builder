@@ -1,6 +1,6 @@
 {
   "name": "mcaddon-builder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Compile, package and live-deploy Minecraft Bedrock add-ons to an Android device over adb.",
   "type": "module",
   "bin": {
